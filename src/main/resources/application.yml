@@ -4,7 +4,9 @@ spring:
 
   # Секреты хранятся в .env (не коммитится) или в переменных окружения.
   config:
-    import: optional:file:.env[.properties]
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:./tls/private/tls.properties
 
   datasource:
     url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/museum}
@@ -35,7 +37,13 @@ jwt:
   refresh-ttl-days: ${JWT_REFRESH_TTL_DAYS:30}
 
 server:
-  port: 8080
+  port: ${HTTPS_PORT:8443}
+  ssl:
+    enabled: true
+    key-store: ${TLS_KEY_STORE:file:./tls/private/museum-https.p12}
+    key-store-type: PKCS12
+    key-store-password: ${TLS_KEY_STORE_PASSWORD}
+    key-alias: museum-https
 
 logging:
   level:

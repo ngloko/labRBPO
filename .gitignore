@@ -2,6 +2,9 @@
 .env
 .env.local
 .env.*.local
+/tls/private/
+*.p12
+*.pfx
 
 HELP.md
 target/
